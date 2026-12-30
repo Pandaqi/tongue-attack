@@ -19,15 +19,15 @@ signal target_score_changed(ts:int)
 func _ready() -> void:
 	lives_depleted.connect(_on_lives_depleted)
 	state.game_started.connect(_on_game_started)
-	OneButton.input.buttons_changed.connect(_on_buttons_changed)
+	Global.input.buttons_changed.connect(_on_buttons_changed)
 
 func _on_game_started() -> void:
 	time_start = Time.get_ticks_msec()
-	change_score(OneButton.config.num_starting_score)
-	change_lives(OneButton.config.num_starting_lives)
+	change_score(Global.config.num_starting_score)
+	change_lives(Global.config.num_starting_lives)
 
 func _on_buttons_changed() -> void:
-	var ideal_target_score := OneButton.config.target_score_added_per_player * OneButton.input.count()
+	var ideal_target_score := Global.config.target_score_added_per_player * Global.input.count()
 	if ideal_target_score <= score:
 		ideal_target_score = score + score_offset_to_prevent_insta_win
 	set_target_score(ideal_target_score)
@@ -42,13 +42,13 @@ func get_time_elapsed() -> float:
 	return (Time.get_ticks_msec() - time_start) / 1000.0
 
 func get_ratio() -> float:
-	return clampf(get_time_elapsed() / OneButton.config.time_until_progression_at_max, 0.0, 1.0)
+	return clampf(get_time_elapsed() / Global.config.time_until_progression_at_max, 0.0, 1.0)
 
 func get_factor() -> float:
-	return lerpf(OneButton.config.progression_factor_bounds.x, OneButton.config.progression_factor_bounds.y, get_ratio())
+	return lerpf(Global.config.progression_factor_bounds.x, Global.config.progression_factor_bounds.y, get_ratio())
 
 func change_lives(dl:int) -> void:
-	lives = clampi(lives + dl, 0, OneButton.config.max_lives)
+	lives = clampi(lives + dl, 0, Global.config.max_lives)
 	lives_changed.emit(lives)
 	if lives <= 0:
 		lives_depleted.emit()

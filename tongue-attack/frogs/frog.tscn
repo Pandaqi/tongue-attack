@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl4sswc3b420v"]
 
 [ext_resource type="Script" uid="uid://bqpvvjypclbw6" path="res://tongue-attack/frogs/frog.gd" id="1_txcmq"]
-[ext_resource type="Script" uid="uid://cbh8pskekcq4r" path="res://one-button-framework/core/input/module_input.gd" id="2_2khx3"]
+[ext_resource type="Script" uid="uid://cbh8pskekcq4r" path="res://pq-obg/input/module_input.gd" id="2_2khx3"]
 [ext_resource type="Script" uid="uid://dg5k38hspgcjh" path="res://tongue-attack/frogs/module_tongue_visuals.gd" id="2_450eg"]
 [ext_resource type="Texture2D" uid="uid://bqkfv4xi55bmo" path="res://tongue-attack/ui/heart_texture.tres" id="2_t01t5"]
 [ext_resource type="Texture2D" uid="uid://ohcjfqy0wxoy" path="res://tongue-attack/ui/heart_bad_texture.tres" id="3_fak2w"]

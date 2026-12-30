@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ObgSettingGroup" format=3 uid="uid://bu87t3p8hutff"]
+[gd_resource type="Resource" script_class="SettingGroup" format=3 uid="uid://bu87t3p8hutff"]
 
-[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://one-button-framework/settings/setting_group.gd" id="1_ielam"]
-[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://one-button-framework/settings/setting.gd" id="2_2lgyp"]
+[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://pq-obg/settings/setting_group.gd" id="1_ielam"]
+[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://pq-obg/settings/setting.gd" id="2_2lgyp"]
 [ext_resource type="Resource" uid="uid://di4jdwrk1tqcn" path="res://tongue-attack/settings/setting_desire_numbers.tres" id="3_fg1rj"]
 [ext_resource type="Resource" uid="uid://c2a7td38hea0d" path="res://tongue-attack/settings/setting_desire_shapes.tres" id="4_no8sk"]
 [ext_resource type="Resource" uid="uid://24pvkwp8bs8g" path="res://tongue-attack/settings/setting_tongue_stuck.tres" id="5_2w2u3"]

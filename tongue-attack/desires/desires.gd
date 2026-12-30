@@ -17,7 +17,7 @@ func has_none_available() -> bool:
 	return desires_available.size() <= 0
 
 func is_desire_type_enabled(key:String) -> bool:
-	return OneButton.config[key + "_enabled"] == true
+	return Global.config[key + "_enabled"] == true
 
 func generate_all_possible() -> void:
 	var arr : Array[Desire] = []
@@ -56,7 +56,7 @@ func get_next_desire() -> Desire:
 	return d
 
 func get_next_desires(num:int) -> Array[Desire]:
-	if OneButton.config.all_players_have_same_desires and desires_in_play.size() > 0:
+	if Global.config.all_players_have_same_desires and desires_in_play.size() > 0:
 		return desires_in_play.duplicate(false)
 	
 	var arr : Array[Desire] = []

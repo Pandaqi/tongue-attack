@@ -27,7 +27,7 @@ func place_leaves() -> void:
 	
 	leaves_available = leaves.duplicate(false)
 	
-	if OneButton.config.randomize_leaf_positions:
+	if Global.config.randomize_leaf_positions:
 		leaves_available.shuffle()
 
 func get_leaf_in_direction(leaf:Leaf, dy := +1) -> Leaf:

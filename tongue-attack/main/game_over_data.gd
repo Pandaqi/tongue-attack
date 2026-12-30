@@ -1,4 +1,4 @@
-extends ObgGameOverData
+extends GameOverDataSystem
 class_name GameOverData
 
 var lives_left := 0
