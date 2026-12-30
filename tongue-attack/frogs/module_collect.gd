@@ -84,7 +84,7 @@ func _on_body_entered_bad(body:Node) -> void:
 	var is_good := get_collection_result(body)
 	if is_good: return
 	
-	if Global.config.be_generous_with_wrong_collections:
+	if OneButton.config.be_generous_with_wrong_collections:
 		if body.global_position.y >= (area_bad.global_position.y + 2.0*thickness_bad): return
 	
 	want_to_collect.append(body)
@@ -92,13 +92,13 @@ func _on_body_entered_bad(body:Node) -> void:
 func try_collect(body:Collectible) -> void:
 	if not can_collect(body): return
 	var is_good := get_collection_result(body)
-	if (not is_good) and (not Global.config.pick_up_wrong_collectibles): 
-		entity.change_score(Global.config.collectibles_wrong_score_penalty, body)
+	if (not is_good) and (not OneButton.config.pick_up_wrong_collectibles): 
+		entity.change_score(OneButton.config.collectibles_wrong_score_penalty, body)
 		return
 	
-	AudioManager.play_audio_nice(audio_collect)
-	if is_good: AudioManager.play_audio_nice(audio_good)
-	else: AudioManager.play_audio_nice(audio_bad)
+	ObgAudioManager.play_audio_nice(audio_collect)
+	if is_good: ObgAudioManager.play_audio_nice(audio_good)
+	else: ObgAudioManager.play_audio_nice(audio_bad)
 	
 	collected.emit(body, is_good)
 	body.kill(true)

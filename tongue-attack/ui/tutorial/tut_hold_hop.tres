@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="TutorialStage" format=3 uid="uid://dy6qbtwr0yc5e"]
+[gd_resource type="Resource" script_class="ObgTutorialStage" format=3 uid="uid://dy6qbtwr0yc5e"]
 
 [ext_resource type="AudioStream" uid="uid://b5tvhrc5nbgor" path="res://tongue-attack/ui/tutorial/tutorial-hold-hop.ogg" id="1_squk1"]
-[ext_resource type="Script" uid="uid://b8gcpdtp867fe" path="res://pq-obg/tutorial/tutorial_stage.gd" id="2_esta5"]
+[ext_resource type="Script" uid="uid://b8gcpdtp867fe" path="res://one-button-framework/screens/tutorial/tutorial_stage.gd" id="2_esta5"]
 
 [resource]
 script = ExtResource("2_esta5")

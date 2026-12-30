@@ -37,7 +37,7 @@ func _on_timer_timeout():
 
 func restart_timer() -> void:
 	timer.stop()
-	var bds := Global.config.spawn_interval_bounds
+	var bds := OneButton.config.spawn_interval_bounds
 	var interval := lerpf(bds.x, bds.y, frogs.count_ratio()) / progression.get_factor()
 	timer.wait_time = interval
 	timer.start()
@@ -46,7 +46,7 @@ func count() -> int:
 	return collectibles.size()
 
 func get_spawn_area_width() -> float:
-	return Global.config.map_size.x - 2*distance_from_edges
+	return OneButton.config.map_size.x - 2*distance_from_edges
 
 func get_spawn_grid_pos_from_real_pos(x_pos:float) -> int:
 	return roundi((x_pos - distance_from_edges) / spawn_position_grid_width)
@@ -72,8 +72,8 @@ func refresh(force_spawn := false) -> void:
 	if frogs.count() <= 0: return
 	if not can_spawn(): return
 	
-	var min_num_bounds := Global.config.spawn_num_bounds_min
-	var max_num_bounds := Global.config.spawn_num_bounds_min
+	var min_num_bounds := OneButton.config.spawn_num_bounds_min
+	var max_num_bounds := OneButton.config.spawn_num_bounds_min
 	var num_players_ratio := frogs.count_ratio()
 	
 	var min_num := lerpf(min_num_bounds.x, min_num_bounds.y, num_players_ratio) * progression.get_factor()
@@ -89,7 +89,7 @@ func refresh(force_spawn := false) -> void:
 func get_probability_spawn_not_in_play() -> float:
 	var num_in_play := desires.count_in_play()
 	var subtraction_value := 0.2 * clampf(num_in_play / 3.0 - 1.0, 0.0, 10.0)
-	return Global.config.spawn_collectibles_not_in_play_prob - subtraction_value
+	return OneButton.config.spawn_collectibles_not_in_play_prob - subtraction_value
 
 func get_desires_sorted_by_frequency() -> Array[Desire]:
 	var arr := desires.get_all_in_play()
@@ -108,7 +108,7 @@ func spawn() -> void:
 	var d := options[randi() % max_pick_index]
 	var is_out_of_play := false
 	
-	var is_stone := Global.config.spawn_stones and randf() <= Global.config.spawn_stone_prob
+	var is_stone := OneButton.config.spawn_stones and randf() <= OneButton.config.spawn_stone_prob
 
 	if randf() <= get_probability_spawn_not_in_play() or !d:
 		d = desires.get_random_not_in_play()
@@ -139,13 +139,13 @@ func _on_collectible_killed(c:Collectible) -> void:
 	# punish if it wasn't collected ( == went off screen)
 	var wasnt_collected := (not c.collected)
 	var shouldve_been_collected := c.collectible and (not c.out_of_play)
-	var should_give_penalty := (wasnt_collected and shouldve_been_collected) and Global.config.penalty_missed_collectibles
+	var should_give_penalty := (wasnt_collected and shouldve_been_collected) and OneButton.config.penalty_missed_collectibles
 	if should_give_penalty:
 		audio_bad.global_position = c.global_position
-		AudioManager.play_audio_nice(audio_bad)
-		var lose_points := randf() <= Global.config.missed_collectible_lose_score_prob
+		ObgAudioManager.play_audio_nice(audio_bad)
+		var lose_points := randf() <= OneButton.config.missed_collectible_lose_score_prob
 		if lose_points: 
-			progression.change_score(Global.config.score_lost_per_missed_collectible)
+			progression.change_score(OneButton.config.score_lost_per_missed_collectible)
 		else:
 			progression.change_lives(-1)
 	
