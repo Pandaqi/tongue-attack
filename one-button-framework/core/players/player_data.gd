@@ -7,6 +7,8 @@ var colors_used : Array[Color] = []
 var touch_area_layer : Control
 
 signal reset_finished()
+## The spawner has placed everyone who was already in the game.
+signal setup_finished()
 
 func reset(colors:Array[Color]) -> void:
 	players = []

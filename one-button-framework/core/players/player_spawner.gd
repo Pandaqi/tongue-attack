@@ -30,6 +30,7 @@ func _ready() -> void:
 	
 	# @NOTE: delay because if we call now, other objects' _ready() might not have triggered yet
 	await get_tree().process_frame
+	player_data.setup_finished.emit()
 	OneButton.input.buttons_changed.emit()
 
 func _on_button_added(btn:ObgInputButton) -> void:
@@ -45,7 +46,7 @@ func place_player(btn:ObgInputButton) -> void:
 	
 	if player_scene:
 		p = player_scene.instantiate()
-		container.add_child(p)
+		(container if container else self as Node).add_child(p)
 	
 	if player_creation_node:
 		p = player_creation_node.call(player_creation_function, btn)
