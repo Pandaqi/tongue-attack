@@ -6,7 +6,7 @@ class_name ModuleVisuals
 @export var hat_container : Node2D
 @export var squasher_stretcher : SquasherStretcher
 
-func _on_input_activated(mp:ModuleInput) -> void:
+func _on_input_activated(mp:ObgModuleInput) -> void:
 	sprite_hat.set_frame(mp.get_player_index())
 
 func set_facing_direction(dir:Vector2) -> void:

@@ -1,4 +1,4 @@
-extends PlayerSystem
+extends ObgPlayerSystem
 class_name Frog
 
 @export var module_collect : ModuleCollect
@@ -43,11 +43,11 @@ func _on_collected(c:Collectible, good:bool) -> void:
 	
 	# reward good collections!
 	if good: 
-		change_score(Global.config.score_per_correct_item, c)
+		change_score(OneButton.config.score_per_correct_item, c)
 		return
 	
 	# it wasn't a good collection ... but we're not penalized for those!
-	if not Global.config.penalty_wrong_collectibles:
+	if not OneButton.config.penalty_wrong_collectibles:
 		return
 	
 	# it was bad, and our config says it's bad, so deduct a life!
@@ -55,19 +55,19 @@ func _on_collected(c:Collectible, good:bool) -> void:
 
 func change_score(ds:int, c:Collectible) -> void:
 	if ds < 0:
-		TweenManager.give_feedback(self, get_feedback_position(), tr("FB_OHNO"))
-		TweenManager.give_feedback(self, to_local(c.global_position), "", score_bad_texture)
+		ObgTweenManager.give_feedback(self, get_feedback_position(), tr("FB_OHNO"))
+		ObgTweenManager.give_feedback(self, to_local(c.global_position), "", score_bad_texture)
 	if ds > 0:
-		TweenManager.give_feedback(self, get_feedback_position(), tr("FB_YUMMY"))
-		TweenManager.give_feedback(self, to_local(c.global_position), "", score_texture)
+		ObgTweenManager.give_feedback(self, get_feedback_position(), tr("FB_YUMMY"))
+		ObgTweenManager.give_feedback(self, to_local(c.global_position), "", score_texture)
 	scored.emit(ds)
 
 func change_lives(dl:int, c:Collectible) -> void:
 	if dl < 0:
-		TweenManager.give_feedback(self, get_feedback_position(), tr("FB_OHNO"))
-		TweenManager.give_feedback(self, to_local(c.global_position), "", heart_bad_texture)
+		ObgTweenManager.give_feedback(self, get_feedback_position(), tr("FB_OHNO"))
+		ObgTweenManager.give_feedback(self, to_local(c.global_position), "", heart_bad_texture)
 	if dl > 0:
-		TweenManager.give_feedback(self, to_local(c.global_position), "", heart_texture)
+		ObgTweenManager.give_feedback(self, to_local(c.global_position), "", heart_texture)
 	
 	lives_changed.emit(dl)
 
@@ -75,14 +75,14 @@ func get_feedback_position() -> Vector2:
 	return Vector2.ZERO
 
 func _on_tongue_fully_extended() -> void:
-	if not Global.config.switch_leaves_if_fully_extended: return
-	if not Global.config.allow_frog_hopping: return
+	if not OneButton.config.switch_leaves_if_fully_extended: return
+	if not OneButton.config.allow_frog_hopping: return
 	request_leaf_reposition.emit(self, 0)
 
 func _on_input_hold_finished() -> void:
-	if not Global.config.switch_leaves_vertically_on_hold: return
+	if not OneButton.config.switch_leaves_vertically_on_hold: return
 	if module_tongue.state != ModuleTongue.State.IDLE: return
-	if not Global.config.allow_frog_hopping: return
+	if not OneButton.config.allow_frog_hopping: return
 	request_leaf_reposition.emit(self, 1)
 
 func place_on_leaf(lf:Leaf) -> void:
@@ -96,7 +96,7 @@ func place_on_leaf(lf:Leaf) -> void:
 	_on_visualizers_refreshed()
 	
 	if old_leaf:
-		TweenManager.give_feedback(self, get_feedback_position(), tr("FB_MOVED"))
+		ObgTweenManager.give_feedback(self, get_feedback_position(), tr("FB_MOVED"))
 
 func _on_visualizers_refreshed() -> void:
 	var vis := module_input.get_button_visualizer()

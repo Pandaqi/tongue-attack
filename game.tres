@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ObgGameConfig" format=3]
+
+[ext_resource type="Resource" uid="uid://dijald8hsant" path="res://tongue-attack/settings/config_data.tres" id="2_lrbvn"]
+[ext_resource type="Resource" uid="uid://wgr72ivhhbm2" path="res://tongue-attack/settings/config_system_data.tres" id="3_u367a"]
+[ext_resource type="Script" path="res://one-button-framework/core/state/game_config.gd" id="setup"]
+
+[resource]
+script = ExtResource("setup")
+config = ExtResource("2_lrbvn")
+config_system = ExtResource("3_u367a")

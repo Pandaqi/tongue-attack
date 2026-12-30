@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r8bxbg1036ov"]
 
-[ext_resource type="Texture2D" uid="uid://bv7tvqhqvvye6" path="res://pq-obg/animation/particles/sparkle.png" id="1_tu2s2"]
+[ext_resource type="Texture2D" uid="uid://bv7tvqhqvvye6" path="res://one-button-framework/parts/animation/particles/sparkle.png" id="1_tu2s2"]
 [ext_resource type="Script" uid="uid://eyjtx0ur6jdp" path="res://tongue-attack/collectibles/particles_collect.gd" id="2_buios"]
 
 [sub_resource type="Curve" id="Curve_6ap1x"]

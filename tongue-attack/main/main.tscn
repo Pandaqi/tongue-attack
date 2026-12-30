@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ds0wicnej25ih"]
 
 [ext_resource type="Script" uid="uid://2tfbqjg01h25" path="res://tongue-attack/frogs/frogs.gd" id="1_a4rk2"]
-[ext_resource type="PackedScene" uid="uid://c3mew7u5cevle" path="res://pq-obg/state/state.tscn" id="1_v60l5"]
+[ext_resource type="PackedScene" uid="uid://c3mew7u5cevle" path="res://one-button-framework/core/state/state.tscn" id="1_v60l5"]
 [ext_resource type="PackedScene" uid="uid://dl4sswc3b420v" path="res://tongue-attack/frogs/frog.tscn" id="2_nt2bq"]
 [ext_resource type="PackedScene" uid="uid://dlwasslclyudr" path="res://tongue-attack/map/map.tscn" id="3_3yws6"]
 [ext_resource type="Script" uid="uid://xy76lcns6yo0" path="res://tongue-attack/desires/desires.gd" id="5_fdo5l"]
@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bg8kg3w7d2yxv" path="res://tongue-attack/collectibles/collectible.tscn" id="7_dwf6n"]
 [ext_resource type="PackedScene" uid="uid://r8bxbg1036ov" path="res://tongue-attack/collectibles/particles_collect.tscn" id="8_vhrtn"]
 [ext_resource type="AudioStream" uid="uid://bedt3rwnkexlh" path="res://tongue-attack/frogs/sounds/bad-collect.ogg" id="9_opvpr"]
-[ext_resource type="PackedScene" uid="uid://bh45dk7j8ubl3" path="res://pq-obg/players/player_spawner.tscn" id="10_vhrtn"]
+[ext_resource type="PackedScene" uid="uid://bh45dk7j8ubl3" path="res://one-button-framework/core/players/player_spawner.tscn" id="10_vhrtn"]
 [ext_resource type="Resource" uid="uid://c0xgmmy8qfoke" path="res://tongue-attack/desires/types/icons/desire_type_icons.tres" id="13_iw2sv"]
 [ext_resource type="Resource" uid="uid://procykfff0d0" path="res://tongue-attack/desires/types/numbers/desire_type_numbers.tres" id="14_5ewix"]
 [ext_resource type="Resource" uid="uid://4wd7qi6i72p5" path="res://tongue-attack/desires/types/letters/desire_type_letters.tres" id="16_wkasx"]
@@ -20,9 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://bqkfv4xi55bmo" path="res://tongue-attack/ui/heart_texture.tres" id="18_xo15n"]
 [ext_resource type="Script" uid="uid://bofxmcqjmhu7c" path="res://tongue-attack/ui/ui.gd" id="19_3yws6"]
 [ext_resource type="Texture2D" uid="uid://b38gxlve28hvs" path="res://tongue-attack/ui/score_texture.tres" id="19_v60l5"]
-[ext_resource type="Theme" uid="uid://ba2lixeo4d30y" path="res://pq-obg/ui/default_theme.tres" id="20_2d2qx"]
+[ext_resource type="Theme" uid="uid://ba2lixeo4d30y" path="res://one-button-framework/theme/default_theme.tres" id="20_2d2qx"]
 [ext_resource type="Resource" uid="uid://c5jvh4sp3aif4" path="res://tongue-attack/main/game_over_data.tres" id="20_gy4br"]
-[ext_resource type="PackedScene" uid="uid://nk31em7vq05f" path="res://pq-obg/ui/button_instructions/button_instructions.tscn" id="22_bkdw6"]
+[ext_resource type="PackedScene" uid="uid://nk31em7vq05f" path="res://one-button-framework/screens/button_instructions/button_instructions.tscn" id="22_bkdw6"]
 
 [node name="Main" type="Node2D" unique_id=496180010]
 
