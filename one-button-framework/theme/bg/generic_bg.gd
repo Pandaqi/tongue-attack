@@ -11,7 +11,7 @@ func _ready() -> void:
 		bg_image.texture = OneButton.config_system.bg_image
 	
 	if OneButton.config_system.bg_scene:
-		var file_path := "res://" + OneButton.config_system.bg_scene
+		var file_path : String = "res://" + OneButton.config_system.bg_scene
 		add_child(load(file_path).instantiate())
 	
 	get_tree().get_root().size_changed.connect(refresh)
