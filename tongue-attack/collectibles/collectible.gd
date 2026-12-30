@@ -25,10 +25,10 @@ var base_size := Vector2.ONE
 signal killed(c:Collectible)
 
 func _ready() -> void:
-	gravity_speed = randf_range(OneButton.config.gravity_bounds.x, OneButton.config.gravity_bounds.y) * OneButton.config.gravity_speed_factor
+	gravity_speed = randf_range(Global.config.gravity_bounds.x, Global.config.gravity_bounds.y) * Global.config.gravity_speed_factor
 	
 	sprite_stone.hide()
-	timer_move_pattern.wait_time = OneButton.config.flying_collectibles_pattern_timer_duration
+	timer_move_pattern.wait_time = Global.config.flying_collectibles_pattern_timer_duration
 	timer_move_pattern.timeout.connect(_on_timer_move_pattern_timeout)
 	audio_spawn.play()
 
@@ -57,10 +57,10 @@ func make_stone() -> void:
 	make_uncollectible()
 	clear_type()
 	
-	var size_stone := OneButton.config.size_stone 
+	var size_stone := Global.config.size_stone 
 	sprite_stone.show()
 	sprite_stone.set_scale(size_stone / stone_base_scale * Vector2.ONE)
-	gravity_speed = randf_range(OneButton.config.gravity_bounds_stone.x, OneButton.config.gravity_bounds_stone.y) * OneButton.config.gravity_speed_factor
+	gravity_speed = randf_range(Global.config.gravity_bounds_stone.x, Global.config.gravity_bounds_stone.y) * Global.config.gravity_speed_factor
 	
 	col_shape.shape = RectangleShape2D.new()
 	col_shape.shape.size = Vector2(0.25*size_stone, size_stone)
@@ -82,15 +82,15 @@ func _physics_process(dt: float) -> void:
 
 func remove_if_stuck(dt:float) -> void:
 	if not frozen: return
-	if not OneButton.config.collectibles_remove_over_time_if_stuck: return
+	if not Global.config.collectibles_remove_over_time_if_stuck: return
 	
 	removal_duration += dt
-	var removal_factor := clampf(removal_duration / OneButton.config.collectibles_remove_if_stuck_duration, 0.0, 1.0)
-	modulate.a = lerp(1.0, OneButton.config.collectibles_remove_alpha_min, removal_factor)
+	var removal_factor := clampf(removal_duration / Global.config.collectibles_remove_if_stuck_duration, 0.0, 1.0)
+	modulate.a = lerp(1.0, Global.config.collectibles_remove_alpha_min, removal_factor)
 	
 	if removal_factor < 1.0: return
 		
-	var give_back_heart := (randf() <= OneButton.config.sticking_revive_prob) and frozen_to
+	var give_back_heart := (randf() <= Global.config.sticking_revive_prob) and frozen_to
 	if give_back_heart:
 		frozen_to.entity.change_lives(+1, self)
 		

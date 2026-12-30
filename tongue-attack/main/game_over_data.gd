@@ -1,5 +1,5 @@
-extends ObgGameOverData
-class_name ObgGameOverData
+extends GameOverDataSystem
+class_name GameOverData
 
 var lives_left := 0
 var time_spent := 0

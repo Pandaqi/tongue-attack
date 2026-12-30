@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObgGameOverData" format=3 uid="uid://c5jvh4sp3aif4"]
+[gd_resource type="Resource" script_class="GameOverData" format=3 uid="uid://c5jvh4sp3aif4"]
 
 [ext_resource type="Script" uid="uid://chmw4fkr3gsaw" path="res://tongue-attack/main/game_over_data.gd" id="1_iftxr"]
 

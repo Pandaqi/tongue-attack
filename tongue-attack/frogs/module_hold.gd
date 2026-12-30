@@ -20,7 +20,7 @@ func _on_input_released(_time_held:float) -> void:
 func _on_input_held(time_held:float) -> void:
 	if not can_start_new_hold: return
 	
-	var time_needed := OneButton.config.time_needed_to_get_unstuck
+	var time_needed := Global.config.time_needed_to_get_unstuck
 	var factor := time_held / time_needed
 	
 	progress_unstuck_container.show()

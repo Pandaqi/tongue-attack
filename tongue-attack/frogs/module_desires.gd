@@ -63,7 +63,7 @@ func _on_collected(c:Collectible, good:bool) -> void:
 	var node_matched := get_matching_desire_visualizer(c.desire)
 	if node_matched:
 		node_matched.pop_up()
-		if OneButton.config.narrate_desires_matched:
+		if Global.config.narrate_desires_matched:
 			# to prevent overlap with main sound effects for collecting
 			await get_tree().create_timer(randf_range(0.2, 0.5)).timeout 
 			node_matched.narrate()
