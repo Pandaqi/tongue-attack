@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1e1d5xy7ycei"
+
+[deps]
+
+files=["res://one-button-framework/localization/obg.en.translation", "res://one-button-framework/localization/obg.nl.translation", "res://one-button-framework/localization/obg.es.translation", "res://one-button-framework/localization/obg.fr.translation", "res://one-button-framework/localization/obg.de.translation", "res://one-button-framework/localization/obg.pt.translation", "res://one-button-framework/localization/obg.it.translation"]
+
+source_file="res://one-button-framework/localization/obg.csv"
+dest_files=["res://one-button-framework/localization/obg.en.translation", "res://one-button-framework/localization/obg.nl.translation", "res://one-button-framework/localization/obg.es.translation", "res://one-button-framework/localization/obg.fr.translation", "res://one-button-framework/localization/obg.de.translation", "res://one-button-framework/localization/obg.pt.translation", "res://one-button-framework/localization/obg.it.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
