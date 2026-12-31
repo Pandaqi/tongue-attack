@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjblsc7fxuoqg"]
-
-[ext_resource type="Script" uid="uid://1lblipea6y8g" path="res://one-button-framework/core/state/global.gd" id="1_iowkg"]
-
-[node name="OneButton" type="Node" unique_id=1281461060]
-script = ExtResource("1_iowkg")

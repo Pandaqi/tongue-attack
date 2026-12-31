@@ -1,0 +1,3 @@
+[submodule "one-button-framework"]
+	path = one-button-framework
+	url = https://github.com/thewaywardmelody/one-button-framework.git
